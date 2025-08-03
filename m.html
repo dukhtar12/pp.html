@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Best of Luck Rubina</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      background: radial-gradient(circle at center, #1f0036, #000000);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      position: relative;
+      width: 450px;
+      height: 280px;
+      background: linear-gradient(135deg, #240046, #5a189a);
+      border-radius: 20px;
+      box-shadow: 0 0 25px gold, 0 0 60px #ff0080;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    .card h1 {
+      font-size: 2em;
+      background: linear-gradient(to right, gold, deeppink);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .card p {
+      font-size: 1.1em;
+      color: #eee;
+      margin-top: 10px;
+      padding: 0 20px;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff00cc, 0 0 20px #33ccff;
+      }
+      to {
+        text-shadow: 0 0 25px #ff66cc, 0 0 40px #66ffff;
+      }
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: hotpink;
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="title"></h1>
+  <p>Rubina, may all your dreams come true. Wishing you the best always! 💖</p>
+</div>
+
+<div class="hearts" id="hearts-container"></div>
+
+<script>
+  // Typing animation
+  const message = "Best of Luck, Rubina💖";
+  const titleEl = document.getElementById("title");
+  let i = 0;
+
+  function typeText() {
+    if (i < message.length) {
+      titleEl.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typeText, 100);
+    }
+  }
+
+  typeText();
+
+  // Floating hearts across the entire page
+  const container = document.getElementById("hearts-container");
+
+  function randomColor() {
+    const colors = ['#ff69b4', '#ff1493', '#ff66cc', '#ff3366', '#ff99cc'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '-30px';
+    heart.style.backgroundColor = randomColor();
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    heart.style.transform = `scale(${Math.random() * 1.5 + 0.5}) rotate(45deg)`;
+    container.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>
